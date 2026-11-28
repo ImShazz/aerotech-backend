@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:aerotech-test;DB_CLOSE_DELAY=-1;MODE=MySQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+
+app:
+  jwt:
+    secret: VGVzdFNlY3JldF9BZXJvVGVjaF9Bdmlvbmljc19QYXJhX1VuaXRhcmlvc18yMDI2XzEyMzQ1Ng==
+    access-minutes: 15
+    refresh-days: 7
+    cookie-name: aerotech_refresh
+    cookie-secure: false
+  cors:
+    allowed-origins: http://localhost:5173
+  seed:
+    enabled: true
