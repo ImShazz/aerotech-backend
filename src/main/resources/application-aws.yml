@@ -1,0 +1,39 @@
+# Perfil para despliegue en AWS Academy (EC2 + RDS MySQL).
+# Activar con: --spring.profiles.active=aws
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/aerotech?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:aerotech}
+    password: ${DB_PASSWORD:aerotech}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        jdbc:
+          time_zone: UTC
+
+  h2:
+    console:
+      enabled: false
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    access-minutes: ${JWT_ACCESS_MINUTES:15}
+    refresh-days: ${JWT_REFRESH_DAYS:7}
+    cookie-name: aerotech_refresh
+    # En produccion debe ser true (HTTPS obligatorio para la cookie).
+    cookie-secure: ${COOKIE_SECURE:true}
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
+  seed:
+    enabled: ${SEED_ENABLED:true}
+
+logging:
+  level:
+    cl.aerotech.backend: INFO
