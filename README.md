@@ -3,8 +3,9 @@
 API REST del portal B2B de aprovisionamiento de avionica de AeroTech Avionics.
 Proyecto academico DSY1104 - Desarrollo Fullstack II (Duoc UC).
 
-- Frontend: <https://github.com/ImShazz/aerotech-avionics>
-- Backend: <https://github.com/ImShazz/aerotech-backend>
+- Frontend (código): <https://github.com/ImShazz/aerotech-avionics>
+- Backend (código): <https://github.com/ImShazz/aerotech-backend>
+- Aplicación en vivo: <https://nikon-monitoring-tests-boating.trycloudflare.com>
 - Swagger local: <http://localhost:8080/swagger-ui.html>
 
 ## Descripcion
